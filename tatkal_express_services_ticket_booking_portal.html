@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tatkal Express Services | Fast & Confirmed Train Ticket Booking</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1E293B',
+                            900: '#0F172A',
+                            950: '#090D16',
+                        },
+                        express: {
+                            500: '#F97316',
+                            600: '#EA580C',
+                            700: '#C2410C',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle patterns and animations */
+        .hero-pattern {
+            background-color: #0F172A;
+            background-image: radial-gradient(circle at 85% 20%, rgba(249, 115, 22, 0.18) 0%, transparent 45%),
+                              radial-gradient(circle at 15% 80%, rgba(56, 189, 248, 0.12) 0%, transparent 40%);
+        }
+        .vande-stripe {
+            background: linear-gradient(90deg, #F97316 0%, #FB923C 50%, #F97316 100%);
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            70% { transform: scale(1.15); opacity: 0; }
+            100% { transform: scale(0.95); opacity: 0; }
+        }
+        .whatsapp-pulse::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: #22C55E;
+            animation: pulse-ring 2s infinite;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-express-500 selection:text-white">
+
+    <!-- Top Vande Bharat Inspired Accent Bar -->
+    <div class="h-1.5 w-full vande-stripe"></div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo (Custom SVG matching Tatkal Express Services) -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-800 flex items-center justify-center shadow-md border border-slate-700 group-hover:scale-105 transition-transform">
+                        <!-- Custom Train + Stopwatch SVG -->
+                        <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="32" cy="34" r="24" stroke="#F97316" stroke-width="3.5" fill="#1E293B"/>
+                            <path d="M22 24C22 19.5817 25.5817 16 30 16H34C38.4183 16 42 19.5817 42 24V38C42 40.2091 40.2091 42 38 42H26C23.7909 42 22 40.2091 22 38V24Z" fill="#FFFFFF"/>
+                            <path d="M22 28H42V34H22V28Z" fill="#F97316"/>
+                            <circle cx="27" cy="38" r="2" fill="#0F172A"/>
+                            <circle cx="37" cy="38" r="2" fill="#0F172A"/>
+                            <path d="M24 46L20 52M40 46L44 52M21 50H43" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Stopwatch crown & lightning -->
+                            <rect x="29" y="6" width="6" height="4" rx="1" fill="#F97316"/>
+                            <path d="M47 11L42 19H46L44 26L51 17H47L47 11Z" fill="#FACC15"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block font-heading font-extrabold text-lg sm:text-xl tracking-tight text-navy-900 leading-none">
+                            TATKAL <span class="text-express-500">EXPRESS</span>
+                        </span>
+                        <span class="block text-[11px] font-bold tracking-widest text-slate-500 uppercase mt-1">
+                            Services • Ticket Booking
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8 font-medium text-sm text-slate-600">
+                    <a href="#book-inquiry" class="hover:text-express-600 transition-colors">Book Ticket</a>
+                    <a href="#popular-routes" class="hover:text-express-600 transition-colors">Popular Routes</a>
+                    <a href="#services" class="hover:text-express-600 transition-colors">Services & Timings</a>
+                    <a href="#why-us" class="hover:text-express-600 transition-colors">Why Us</a>
+                    <button onclick="toggleTrackerModal()" class="inline-flex items-center gap-1.5 text-navy-900 font-semibold hover:text-express-600 transition-colors">
+                        <i class="fa-solid fa-clock-rotate-left text-express-500"></i>
+                        <span>My Inquiries</span>
+                        <span id="navInquiryCount" class="bg-express-100 text-express-700 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                </nav>
+
+                <!-- Direct Call / WhatsApp Action -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="toggleTrackerModal()" class="md:hidden relative p-2.5 rounded-xl bg-slate-100 text-navy-900 hover:bg-slate-200 transition" aria-label="View Saved Inquiries">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <span id="mobileInquiryCount" class="absolute -top-1 -right-1 bg-express-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                    <a href="tel:+919430331279" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition shadow-sm">
+                        <i class="fa-solid fa-phone text-express-500"></i>
+                        <span>9430331279</span>
+                    </a>
+                    <a href="https://wa.me/919430331279?text=Hello%20Tatkal%20Express%20Services!%20I%20would%20like%20to%20inquire%20about%20a%20ticket%20booking." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition shadow-sm">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span class="hidden lg:inline">WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section + Interactive Ticket Inquiry Card -->
+    <section id="book-inquiry" class="hero-pattern relative pt-8 pb-16 lg:pt-12 lg:pb-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <!-- Top Announcement Pill -->
+            <div class="flex justify-center lg:justify-start mb-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-xs sm:text-sm text-orange-300 font-medium">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span>All-India Train, Tatkal, Flight & Bus Booking Open 24/7</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Left Column: Value Proposition & Trust Highlights -->
+                <div class="lg:col-span-5 text-white space-y-6 pt-2">
+                    <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300">Confirmed Ticket</span> Assistance for Any Route Across India!
+                    </h1>
+                    
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                        Whether it is an emergency trip or a planned family vacation — submit your travel details at <strong class="text-white">Tatkal Express Services</strong> for fast, reliable, and hassle-free ticket booking.
+                    </p>
+
+                    <!-- Tagline Banner -->
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                        <p class="text-orange-400 font-heading font-bold text-lg">
+                            “Your Journey, Our Responsibility!” 🚆✨
+                        </p>
+                        <p class="text-slate-400 text-xs sm:text-sm mt-1">
+                            AC, Sleeper, Chair Car, Tatkal, Premium Tatkal, Flights, and Buses — all available under one roof.
+                        </p>
+                    </div>
+
+                    <!-- Quick Key Features -->
+                    <div class="grid grid-cols-2 gap-3 pt-2">
+                        <div class="flex items-center gap-3 bg-navy-800/80 border border-slate-700/80 p-3.5 rounded-2xl">
+                            <div class="w-10 h-10 rounded-xl bg-express-500/20 text-express-500 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-bolt text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white">Superfast Tatkal</p>
+                                <p class="text-xs text-slate-400">10 AM AC / 11 AM SL</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 bg-navy-800/80 border border-slate-700/80 p-3.5 rounded-2xl">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-shield-halved text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white">100% Trusted</p>
+                                <p class="text-xs text-slate-400">Direct PDF on WhatsApp</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Direct Support Card -->
+                    <div class="hidden lg:flex items-center justify-between p-4 rounded-2xl bg-gradient-to-r from-express-600/20 to-navy-800 border border-express-500/30">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-full bg-express-500 text-white flex items-center justify-center text-lg shadow">
+                                <i class="fa-solid fa-headset"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-orange-300 font-semibold uppercase tracking-wider">Instant Help Desk</p>
+                                <p class="text-white font-bold text-base">+91 9430331279</p>
+                            </div>
+                        </div>
+                        <a href="tel:+919430331279" class="px-4 py-2 rounded-xl bg-white text-navy-900 font-bold text-xs hover:bg-orange-50 transition">
+                            Call Now
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Ticket Inquiry Form Card -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden">
+                        
+                        <!-- Form Header & Booking Type Tabs -->
+                        <div class="bg-slate-900 px-5 sm:px-7 pt-5 pb-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                                <h2 class="font-heading text-white font-bold text-lg sm:text-xl flex items-center gap-2">
+                                    <i class="fa-solid fa-ticket text-express-500"></i>
+                                    <span>Ticket Booking Inquiry Form</span>
+                                </h2>
+                                <span class="text-xs font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
+                                    <i class="fa-solid fa-circle-check mr-1"></i> Instant Response
+                                </span>
+                            </div>
+
+                            <!-- Booking Mode Selector Pills -->
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="bookingTypeTabs">
+                                <button type="button" data-type="Tatkal Train Ticket" class="booking-tab active flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-express-500 text-white shadow-md transition-all cursor-pointer">
+                                    <i class="fa-solid fa-bolt"></i>
+                                    <span>Tatkal Train</span>
+                                </button>
+                                <button type="button" data-type="Regular Train Ticket" class="booking-tab flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all cursor-pointer">
+                                    <i class="fa-solid fa-train"></i>
+                                    <span>Regular Train</span>
+                                </button>
+                                <button type="button" data-type="Flight Ticket" class="booking-tab flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all cursor-pointer">
+                                    <i class="fa-solid fa-plane-departure"></i>
+                                    <span>Flight</span>
+                                </button>
+                                <button type="button" data-type="Bus Ticket" class="booking-tab flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all cursor-pointer">
+                                    <i class="fa-solid fa-bus"></i>
+                                    <span>Bus</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Main Inquiry Form -->
+                        <form id="ticketInquiryForm" class="p-5 sm:p-7 space-y-5" novalidate>
+                            <input type="hidden" id="bookingType" value="Tatkal Train Ticket">
+
+                            <!-- Error Alert Banner (Hidden by default) -->
+                            <div id="formErrorBanner" class="hidden p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-exclamation mt-0.5 text-red-500"></i>
+                                <span id="formErrorText">Please fill in all required journey details.</span>
+                            </div>
+
+                            <!-- Row 1: From & To Station with Swap Button -->
+                            <div class="relative grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                                <!-- From -->
+                                <div>
+                                    <label for="fromStation" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                        Departure Station (From) <span class="text-red-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-express-500">
+                                            <i class="fa-solid fa-location-dot"></i>
+                                        </span>
+                                        <input type="text" id="fromStation" list="indianStations" placeholder="e.g., Patna (PNBE) / Motihari" required
+                                            class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-express-500 focus:border-express-500 transition">
+                                    </div>
+                                </div>
+
+                                <!-- Swap Button -->
+                                <button type="button" id="swapStationsBtn" title="Swap Stations"
+                                    class="sm:absolute sm:left-1/2 sm:top-[38px] sm:-translate-x-1/2 z-10 mx-auto w-9 h-9 rounded-full bg-white border-2 border-slate-200 hover:border-express-500 text-slate-600 hover:text-express-600 shadow-sm flex items-center justify-center transition transform hover:rotate-180 cursor-pointer">
+                                    <i class="fa-solid fa-right-left text-xs"></i>
+                                </button>
+
+                                <!-- To -->
+                                <div>
+                                    <label for="toStation" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                        Destination Station (To) <span class="text-red-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-navy-800">
+                                            <i class="fa-solid fa-flag-checkered"></i>
+                                        </span>
+                                        <input type="text" id="toStation" list="indianStations" placeholder="e.g., New Delhi (NDLS) / Mumbai" required
+                                            class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-express-500 focus:border-express-500 transition">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Datalist for Common Indian Stations -->
+                            <datalist id="indianStations">
+                                <option value="Patna Jn (PNBE)">
+                                <option value="New Delhi (NDLS)">
+                                <option value="Anand Vihar Terminal (ANVT)">
+                                <option value="Bapudham Motihari (BMKI)">
+                                <option value="Muzaffarpur Jn (MFP)">
+                                <option value="Darbhanga Jn (DBG)">
+                                <option value="Samastipur Jn (SPJ)">
+                                <option value="Gorakhpur Jn (GKP)">
+                                <option value="Lokmanya Tilak Term Mumbai (LTT)">
+                                <option value="Chhatrapati Shivaji Maharaj Term (CSMT)">
+                                <option value="Howrah Jn (HWH)">
+                                <option value="Sealdah (SDAH)">
+                                <option value="SMVT Bengaluru (SMVB)">
+                                <option value="Secunderabad Jn (SC)">
+                                <option value="Chennai Central (MAS)">
+                                <option value="Ahmedabad Jn (ADI)">
+                                <option value="Surat (ST)">
+                                <option value="Pune Jn (PUNE)">
+                                <option value="Lucknow Charbagh (LKO)">
+                                <option value="Varanasi Jn (BSB)">
+                                <option value="Ranchi (RNC)">
+                            </datalist>
+
+                            <!-- Row 2: Journey Date & Travel Class -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="journeyDate" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                        Journey Date <span class="text-red-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500 pointer-events-none">
+                                            <i class="fa-regular fa-calendar-days"></i>
+                                        </span>
+                                        <input type="date" id="journeyDate" required
+                                            class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-express-500 focus:border-express-500 transition">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="travelClass" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                        Class / Coach Preference
+                                    </label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500 pointer-events-none">
+                                            <i class="fa-solid fa-couch"></i>
+                                        </span>
+                                        <select id="travelClass"
+                                            class="w-full pl-10 pr-8 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-express-500 focus:border-express-500 transition">
+                                            <option value="Sleeper (SL)">Sleeper (SL)</option>
+                                            <option value="AC 3 Tier (3A)" selected>AC 3 Tier (3A)</option>
+                                            <option value="AC 3 Economy (3E)">AC 3 Economy (3E)</option>
+                                            <option value="AC 2 Tier (2A)">AC 2 Tier (2A)</option>
+                                            <option value="AC First Class (1A)">AC First Class (1A)</option>
+                                            <option value="AC Chair Car (CC)">AC Chair Car (CC)</option>
+                                            <option value="Executive Chair Car (EC)">Executive Chair Car (EC)</option>
+                                            <option value="Second Sitting (2S)">Second Sitting (2S)</option>
+                                            <option value="Economy Flight / AC Sleeper Bus">Flight / AC Bus</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Row 3: Number of Passengers -->
+                            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+                                <div class="flex items-center justify-between mb-3">
+                                    <label class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-users text-express-500"></i>
+                                        <span>Number of Passengers</span>
+                                    </label>
+                                    <span id="totalPassengersBadge" class="text-xs font-extrabold bg-navy-900 text-white px-2.5 py-1 rounded-lg">
+                                        Total: 1 Passenger
+                                    </span>
+                                </div>
+
+                                <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+                                    <!-- Adults -->
+                                    <div class="bg-white p-2.5 sm:p-3 rounded-xl border border-slate-200 flex flex-col items-center">
+                                        <span class="text-xs font-bold text-slate-800">Adults</span>
+                                        <span class="text-[10px] text-slate-400 mb-2">12+ yrs</span>
+                                        <div class="flex items-center gap-2 sm:gap-3">
+                                            <button type="button" onclick="updatePassenger('adults', -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-express-100 text-slate-700 hover:text-express-600 font-bold flex items-center justify-center transition cursor-pointer">-</button>
+                                            <span id="adultsCount" class="font-extrabold text-sm text-navy-900 w-4 text-center">1</span>
+                                            <button type="button" onclick="updatePassenger('adults', 1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-express-100 text-slate-700 hover:text-express-600 font-bold flex items-center justify-center transition cursor-pointer">+</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Children -->
+                                    <div class="bg-white p-2.5 sm:p-3 rounded-xl border border-slate-200 flex flex-col items-center">
+                                        <span class="text-xs font-bold text-slate-800">Children</span>
+                                        <span class="text-[10px] text-slate-400 mb-2">5–11 yrs</span>
+                                        <div class="flex items-center gap-2 sm:gap-3">
+                                            <button type="button" onclick="updatePassenger('children', -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-express-100 text-slate-700 hover:text-express-600 font-bold flex items-center justify-center transition cursor-pointer">-</button>
+                                            <span id="childrenCount" class="font-extrabold text-sm text-navy-900 w-4 text-center">0</span>
+                                            <button type="button" onclick="updatePassenger('children', 1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-express-100 text-slate-700 hover:text-express-600 font-bold flex items-center justify-center transition cursor-pointer">+</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Senior Citizens -->
+                                    <div class="bg-white p-2.5 sm:p-3 rounded-xl border border-slate-200 flex flex-col items-center">
+                                        <span class="text-xs font-bold text-slate-800">Seniors</span>
+                                        <span class="text-[10px] text-slate-400 mb-2">60+ yrs</span>
+                                        <div class="flex items-center gap-2 sm:gap-3">
+                                            <button type="button" onclick="updatePassenger('seniors', -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-express-100 text-slate-700 hover:text-express-600 font-bold flex items-center justify-center transition cursor-pointer">-</button>
+                                            <span id="seniorsCount" class="font-extrabold text-sm text-navy-900 w-4 text-center">0</span>
+                                            <button type="button" onclick="updatePassenger('seniors', 1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-express-100 text-slate-700 hover:text-express-600 font-bold flex items-center justify-center transition cursor-pointer">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Row 4: Customer Name & Mobile Number -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="customerName" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                        Full Name <span class="text-red-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                            <i class="fa-solid fa-user"></i>
+                                        </span>
+                                        <input type="text" id="customerName" placeholder="e.g., Rahul Kumar" required
+                                            class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-express-500 focus:border-express-500 transition">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="customerPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                        WhatsApp / Mobile Number <span class="text-red-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500 font-bold text-xs">
+                                            +91
+                                        </span>
+                                        <input type="tel" id="customerPhone" maxlength="10" placeholder="10-digit mobile number" required
+                                            class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-express-500 focus:border-express-500 transition">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Optional Train Preference / Note -->
+                            <div>
+                                <label for="extraNotes" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                    Preferred Train Name/No. or Special Requests (Optional)
+                                </label>
+                                <input type="text" id="extraNotes" placeholder="e.g., Sapt Kranti Express, lower berth preferred, morning departure..."
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-express-500 focus:border-express-500 transition">
+                            </div>
+
+                            <!-- Submit CTA Button -->
+                            <button type="submit"
+                                class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-express-500 to-express-600 hover:from-express-600 hover:to-express-700 text-white font-heading font-extrabold text-base sm:text-lg shadow-lg shadow-express-500/30 hover:shadow-express-500/40 transform hover:-translate-y-0.5 transition-all flex items-center justify-center gap-3 cursor-pointer">
+                                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                                <span>Send Ticket Inquiry on WhatsApp</span>
+                                <i class="fa-solid fa-arrow-right text-sm"></i>
+                            </button>
+
+                            <p class="text-center text-xs text-slate-400">
+                                <i class="fa-solid fa-lock text-emerald-500 mr-1"></i>
+                                No advance payment required now. We will check seat availability first and contact you via call or WhatsApp.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Routes Quick-Fill Strip -->
+    <section id="popular-routes" class="py-10 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-express-600">One-Click Route Select</span>
+                    <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-navy-900">Popular Busy Routes (High Tatkal Demand)</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500">Click any route below to auto-fill the booking inquiry form</p>
+            </div>
+                                </div>
+
+                                <div>
+                                    <label for="customerPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                        WhatsApp / Mobile Number <span class="text-red-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500 font-bold text-xs">
+                                            +91
+                                        </span>
+                                        <input type="tel" id="customerPhone" maxlength="10" placeholder="10-digit mobile number" required
+                                            class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-express-500 focus:border-express-500 transition">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Optional Train Preference / Note -->
+                            <div>
+                                <label for="extraNotes" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                    Preferred Train Name/No. ya Koi Khaas Baat (Optional)
+                                </label>
+                                <input type="text" id="extraNotes" placeholder="e.g., Sapt Kranti Express, Lower berth chahiye, Subah ki train..."
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-express-500 focus:border-express-500 transition">
+                            </div>
+
+                            <!-- Submit CTA Button -->
+                            <button type="submit"
+                                class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-express-500 to-express-600 hover:from-express-600 hover:to-express-700 text-white font-heading font-extrabold text-base sm:text-lg shadow-lg shadow-express-500/30 hover:shadow-express-500/40 transform hover:-translate-y-0.5 transition-all flex items-center justify-center gap-3 cursor-pointer">
+                                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                                <span>Send Ticket Inquiry on WhatsApp</span>
+                                <i class="fa-solid fa-arrow-right text-sm"></i>
+                            </button>
+
+                            <p class="text-center text-xs text-slate-400">
+                                <i class="fa-solid fa-lock text-emerald-500 mr-1"></i>
+                                Koi advance payment abhi nahi dena hai. Hum pehle seat availability check karke aapko call/message karenge.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Routes Quick-Fill Strip -->
+    <section id="popular-routes" class="py-10 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-express-600">One-Click Route Select</span>
+                    <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-navy-900">Popular Busy Routes (High Tatkal Demand)</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500">Kisi bhi route par click karein form auto-fill karne ke liye</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                <!-- Route 1 -->
+                <button type="button" onclick="quickFillRoute('Patna Jn (PNBE)', 'New Delhi (NDLS)', 'Tatkal Train Ticket')"
+                    class="group text-left p-4 rounded-2xl bg-slate-50 hover:bg-navy-900 border border-slate-200 hover:border-navy-900 transition-all cursor-pointer">
+                    <div class="flex items-center justify-between text-xs font-bold text-express-600 group-hover:text-orange-400 mb-1">
+                        <span>BIHAR → DELHI</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                    <p class="font-bold text-slate-900 group-hover:text-white text-sm">Patna → New Delhi</p>
+                    <p class="text-xs text-slate-500 group-hover:text-slate-300 mt-1">Rajdhani, Sampoorna Kranti</p>
+                </button>
+
+                <!-- Route 2 -->
+                <button type="button" onclick="quickFillRoute('Bapudham Motihari (BMKI)', 'Anand Vihar Terminal (ANVT)', 'Tatkal Train Ticket')"
+                    class="group text-left p-4 rounded-2xl bg-slate-50 hover:bg-navy-900 border border-slate-200 hover:border-navy-900 transition-all cursor-pointer">
+                    <div class="flex items-center justify-between text-xs font-bold text-express-600 group-hover:text-orange-400 mb-1">
+                        <span>CHAMPARAN → DELHI</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                    <p class="font-bold text-slate-900 group-hover:text-white text-sm">Motihari → Delhi</p>
+                    <p class="text-xs text-slate-500 group-hover:text-slate-300 mt-1">Sapt Kranti, Champaran</p>
+                </button>
+
+                <!-- Route 3 -->
+                <button type="button" onclick="quickFillRoute('Lokmanya Tilak Term Mumbai (LTT)', 'Patna Jn (PNBE)', 'Tatkal Train Ticket')"
+                    class="group text-left p-4 rounded-2xl bg-slate-50 hover:bg-navy-900 border border-slate-200 hover:border-navy-900 transition-all cursor-pointer">
+                    <div class="flex items-center justify-between text-xs font-bold text-express-600 group-hover:text-orange-400 mb-1">
+                        <span>MUMBAI → BIHAR</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                    <p class="font-bold text-slate-900 group-hover:text-white text-sm">Mumbai → Patna</p>
+                    <p class="text-xs text-slate-500 group-hover:text-slate-300 mt-1">LTT Express, Suvidha</p>
+                </button>
+
+                <!-- Route 4 -->
+                <button type="button" onclick="quickFillRoute('SMVT Bengaluru (SMVB)', 'Howrah Jn (HWH)', 'Tatkal Train Ticket')"
+                    class="group text-left p-4 rounded-2xl bg-slate-50 hover:bg-navy-900 border border-slate-200 hover:border-navy-900 transition-all cursor-pointer">
+                    <div class="flex items-center justify-between text-xs font-bold text-express-600 group-hover:text-orange-400 mb-1">
+                        <span>SOUTH → EAST</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                    <p class="font-bold text-slate-900 group-hover:text-white text-sm">Bengaluru → Howrah</p>
+                    <p class="text-xs text-slate-500 group-hover:text-slate-300 mt-1">Duronto, Humsafar Exp</p>
+                </button>
+
+                <!-- Route 5 -->
+                <button type="button" onclick="quickFillRoute('Gorakhpur Jn (GKP)', 'Lokmanya Tilak Term Mumbai (LTT)', 'Tatkal Train Ticket')"
+                    class="group text-left p-4 rounded-2xl bg-slate-50 hover:bg-navy-900 border border-slate-200 hover:border-navy-900 transition-all cursor-pointer">
+                    <div class="flex items-center justify-between text-xs font-bold text-express-600 group-hover:text-orange-400 mb-1">
+                        <span>UP → MUMBAI</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                    <p class="font-bold text-slate-900 group-hover:text-white text-sm">Gorakhpur → Mumbai</p>
+                    <p class="text-xs text-slate-500 group-hover:text-slate-300 mt-1">Kushinagar, Godan Exp</p>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services & Official Tatkal Timing Guide -->
+    <section id="services" class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-express-600 bg-orange-100 px-3 py-1 rounded-full">Our Services & Timings</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-navy-900 mt-3">
+                    Complete Travel Booking Solutions Under One Roof
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">
+                    Submit your Tatkal inquiry ahead of the booking window so our team can secure the best seats for your journey.
+                </p>
+            </div>
+
+            <!-- Tatkal Timing Highlight Banner -->
+            <div class="mb-10 bg-gradient-to-r from-navy-900 via-navy-800 to-navy-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-slate-700">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                    <div>
+                        <div class="inline-flex items-center gap-2 text-orange-400 font-bold text-xs uppercase tracking-wider mb-1">
+                            <i class="fa-solid fa-stopwatch"></i>
+                            <span>Tatkal Booking Schedule</span>
+                        </div>
+                        <h3 class="font-heading text-xl sm:text-2xl font-extrabold">When Does Tatkal Booking Open?</h3>
+                        <p class="text-slate-300 text-xs sm:text-sm mt-1">
+                            Tatkal booking opens <strong>1 day prior</strong> to the date of journey. Please send your passenger details at least 30 minutes early!
+                        </p>
+                    </div>
+                    <div class="bg-white/10 border border-white/15 rounded-2xl p-4 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-express-500 text-white font-heading font-extrabold flex items-center justify-center text-lg shrink-0">
+                            10 AM
+                        </div>
+                        <div>
+                            <p class="font-bold text-white text-base">AC Classes Tatkal</p>
+                            <p class="text-xs text-slate-300">Opens at 10:00 AM daily for 1A, 2A, 3A, 3E, CC & EC</p>
+                        </div>
+                    </div>
+                    <div class="bg-white/10 border border-white/15 rounded-2xl p-4 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-sky-500 text-white font-heading font-extrabold flex items-center justify-center text-lg shrink-0">
+                            11 AM
+                        </div>
+                        <div>
+                            <p class="font-bold text-white text-base">Non-AC / Sleeper Tatkal</p>
+                            <p class="text-xs text-slate-300">Opens at 11:00 AM daily for Sleeper (SL) & 2S</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Service Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-2xl bg-orange-100 text-express-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-navy-900 mb-2">Instant Tatkal Booking</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        High-speed Tatkal & Premium Tatkal booking for urgent travel across both AC and Sleeper classes.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-train-subway"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-navy-900 mb-2">Regular & PNR Assistance</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Advance train reservations, alternate route planning, and accurate confirmation guidance for waitlisted tickets.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-navy-900 mb-2">Easy Cancellation & Refund</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Change of plans? Get instant ticket cancellation and smooth, hassle-free refund processing support.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-plane-up"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-navy-900 mb-2">Flight & AC Bus Tickets</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        If train seats are sold out, book competitive Domestic Flights and Volvo / AC Sleeper Buses immediately.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-us" class="py-16 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-express-600">Why Choose Us</span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-navy-900 mt-2">
+                        Why Travelers Trust Tatkal Express Services
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+                        We understand how crucial a confirmed ticket is when you need to get home or travel for urgent commitments. Every inquiry receives dedicated, prompt attention.
+                    </p>
+                    <div class="mt-6">
+                        <a href="#book-inquiry" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition shadow">
+                            <span>Submit Inquiry Now</span>
+                            <i class="fa-solid fa-arrow-up"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="text-express-500 text-2xl mb-2"><i class="fa-solid fa-gauge-high"></i></div>
+                        <h4 class="font-bold text-navy-900 text-base">Fast & Accurate Processing</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Verified passenger details and rapid booking execution the moment the Tatkal window opens.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="text-emerald-600 text-2xl mb-2"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                        <h4 class="font-bold text-navy-900 text-base">Transparent Service Charges</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">No hidden fees—actual ticket fare and nominal service charges are clearly shared upfront.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="text-blue-600 text-2xl mb-2"><i class="fa-solid fa-route"></i></div>
+                        <h4 class="font-bold text-navy-900 text-base">All-India Routes Covered</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Complete train, flight, and bus ticket booking between any two stations across India.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="text-purple-600 text-2xl mb-2"><i class="fa-brands fa-whatsapp"></i></div>
+                        <h4 class="font-bold text-navy-900 text-base">Direct WhatsApp Ticket PDF</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">No need to visit in person—receive your official e-ticket PDF directly on WhatsApp.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-300 pt-14 pb-24 sm:pb-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-slate-800">
+                <!-- Brand Info -->
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="w-9 h-9 rounded-xl bg-express-500 text-white flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-train"></i>
+                        </span>
+                        <span class="font-heading font-extrabold text-xl text-white">
+                            TATKAL <span class="text-express-500">EXPRESS</span>
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Your trusted online train, Tatkal, flight, and bus ticket booking center. <br>
+                        <span class="text-orange-400 font-semibold">“Your Journey, Our Responsibility!”</span>
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-train-subway"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-navy-900 mb-2">Regular & PNR Assistance</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Advance train reservation, alternate route suggestions, aur waiting ticket confirmation chances ki poori jaankari.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-navy-900 mb-2">Easy Cancellation & Refund</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Plan change hone par turant ticket cancellation aur bina kisi jhanjhat ke fast refund processing support.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-plane-up"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-navy-900 mb-2">Flight & AC Bus Tickets</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Train mein seat na milne par best price Domestic Flights aur Volvo / AC Sleeper Bus tickets ki turant booking.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-us" class="py-16 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-express-600">Why Choose Us</span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-navy-900 mt-2">
+                        Log Tatkal Express Services Par Bharosa Kyun Karte Hain?
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+                        Hum samajhte hain ki jab aapko ghar jaana hota hai ya kisi zaroori kaam se travel karna hota hai, toh confirm ticket kitna zaroori hai. Hum har customer ko personal attention dete hain.
+                    </p>
+                    <div class="mt-6">
+                        <a href="#book-inquiry" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition shadow">
+                            <span>Abhi Inquiry Daalein</span>
+                            <i class="fa-solid fa-arrow-up"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="text-express-500 text-2xl mb-2"><i class="fa-solid fa-gauge-high"></i></div>
+                        <h4 class="font-bold text-navy-900 text-base">Fast & Accurate Processing</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Sahi passenger details aur tez system ke saath Tatkal window khulte hi booking ki koshish.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="text-emerald-600 text-2xl mb-2"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                        <h4 class="font-bold text-navy-900 text-base">Transparent Service Charges</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Koi hidden charge nahi—ticket fare aur service charge pehle hi clear bata diya jaata hai.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="text-blue-600 text-2xl mb-2"><i class="fa-solid fa-route"></i></div>
+                        <h4 class="font-bold text-navy-900 text-base">All India Routes Covered</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Kashmir se Kanyakumari tak kisi bhi station ke beech train, flight ya bus booking.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="text-purple-600 text-2xl mb-2"><i class="fa-brands fa-whatsapp"></i></div>
+                        <h4 class="font-bold text-navy-900 text-base">Direct WhatsApp Ticket PDF</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Shop aane ki zaroorat nahi—ghar baithe WhatsApp par official e-ticket PDF paayein.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-300 pt-14 pb-24 sm:pb-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-slate-800">
+                <!-- Brand Info -->
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="w-9 h-9 rounded-xl bg-express-500 text-white flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-train"></i>
+                        </span>
+                        <span class="font-heading font-extrabold text-xl text-white">
+                            TATKAL <span class="text-express-500">EXPRESS</span>
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Aapka bharosemand online train, Tatkal, flight aur bus ticket booking kendra. <br>
+                        <span class="text-orange-400 font-semibold">“Safar Aapka, Zimmedari Humari!”</span>
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-3">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#book-inquiry" class="hover:text-express-500 transition">Book Ticket Inquiry</a></li>
+                        <li><a href="#popular-routes" class="hover:text-express-500 transition">Popular Train Routes</a></li>
+                        <li><a href="#services" class="hover:text-express-500 transition">Tatkal Booking Timings</a></li>
+                        <li><button onclick="toggleTrackerModal()" class="hover:text-express-500 transition cursor-pointer">View Saved Inquiries</button></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-3">Contact & Support</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-phone text-express-500"></i>
+                            <a href="tel:+919430331279" class="text-white font-semibold hover:text-orange-400">+91 9430331279</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+                            <a href="https://wa.me/919430331279" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:text-emerald-400">WhatsApp Booking Desk</a>
+                        </li>
+                        <li class="flex items-center gap-2.5 text-slate-400">
+                            <i class="fa-regular fa-clock text-express-500"></i>
+                            <span>08:00 AM – 10:00 PM (All Days Open)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 Tatkal Express Services. All Rights Reserved.</p>
+                <p class="text-center sm:text-right">
+                    Authorized Travel & Ticket Booking Assistance Agency. Subject to official seat availability.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919430331279?text=Hello%20Tatkal%20Express%20Services!%20I%20would%20like%20to%20book%20a%20ticket." target="_blank" rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp"
+       class="whatsapp-pulse fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-xl flex items-center justify-center text-2xl transition transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- MODAL 1: Inquiry Confirmation Summary Modal -->
+    <div id="confirmationModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 animate-[fadeIn_0.2s_ease-out]">
+            <!-- Top Success Banner -->
+            <div class="bg-gradient-to-r from-emerald-600 to-emerald-500 p-6 text-white text-center relative">
+                <button onclick="closeConfirmationModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="w-14 h-14 rounded-full bg-white text-emerald-600 flex items-center justify-center text-2xl mx-auto mb-3 shadow-md">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3 class="font-heading font-extrabold text-xl">Your Inquiry is Ready!</h3>
+                <p class="text-emerald-100 text-xs mt-1">Reference ID: <span id="modalRefId" class="font-mono font-bold bg-black/20 px-2 py-0.5 rounded">TES-0000</span></p>
+            </div>
+
+            <!-- Trip Summary Card -->
+            <div class="p-6 space-y-4">
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2.5 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Booking Type:</span>
+                        <span id="modalType" class="font-bold text-express-600">Tatkal Train Ticket</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Route:</span>
+                        <span id="modalRoute" class="font-bold text-navy-900 text-right">Patna → New Delhi</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Journey Date:</span>
+                        <span id="modalDate" class="font-bold text-navy-900">16 Dec 2026</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Class:</span>
+                        <span id="modalClass" class="font-bold text-navy-900">AC 3 Tier (3A)</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Passengers:</span>
+                        <span id="modalPassengers" class="font-bold text-navy-900">1 Adult</span>
+                    </div>
+                    <div class="flex justify-between border-t border-slate-200 pt-2">
+                        <span class="text-slate-500">Customer:</span>
+                        <span id="modalCustomer" class="font-bold text-navy-900">Rahul (9876543210)</span>
+                    </div>
+                </div>
+
+                <p class="text-xs text-slate-500 text-center">
+                    Click the button below to send your inquiry directly to <strong>Tatkal Express Services</strong> on WhatsApp:
+                </p>
+
+                <a id="modalWhatsappLink" href="#" target="_blank" rel="noopener noreferrer"
+                   class="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-bold text-base shadow-lg flex items-center justify-center gap-2.5 transition">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>Send Directly on WhatsApp</span>
+                </a>
+
+                <button type="button" onclick="copyInquiryDetails()"
+                    class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs flex items-center justify-center gap-2 transition cursor-pointer">
+                    <i class="fa-regular fa-copy"></i>
+                    <span id="copyBtnText">Copy Inquiry Details</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Local Recent Inquiries Tracker Drawer/Modal -->
+    <div id="trackerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[85vh]">
+            <div class="bg-navy-900 px-6 py-4 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-clock-rotate-left text-express-500"></i>
+                    <h3 class="font-heading font-bold text-lg">Saved Ticket Inquiries</h3>
+                </div>
+                <button onclick="toggleTrackerModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="savedInquiriesList" class="p-6 overflow-y-auto space-y-3 flex-1 bg-slate-50">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <div class="px-6 py-3.5 bg-white border-t border-slate-200 flex items-center justify-between">
+                <button type="button" onclick="clearSavedInquiries()" class="text-xs font-semibold text-red-600 hover:text-red-700 cursor-pointer">
+                    <i class="fa-solid fa-trash-can mr-1"></i> Clear History
+                </button>
+                <button type="button" onclick="toggleTrackerModal()" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold cursor-pointer">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // State for passengers
+        const passengers = {
+            adults: 1,
+            children: 0,
+            seniors: 0
+        };
+
+        let lastGeneratedMessage = "";
+
+        // Initialize Default Date to Tomorrow
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('journeyDate');
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            
+            const yyyy = tomorrow.getFullYear();
+            const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
+            const dd = String(tomorrow.getDate()).padStart(2, '0');
+            
+            const minYyyy = today.getFullYear();
+            const minMm = String(today.getMonth() + 1).padStart(2, '0');
+            const minDd = String(today.getDate()).padStart(2, '0');
+
+            dateInput.min = `${minYyyy}-${minMm}-${minDd}`;
+            dateInput.value = `${yyyy}-${mm}-${dd}`;
+
+            renderSavedInquiries();
+        });
+
+        // Booking Type Tabs Logic
+        const tabs = document.querySelectorAll('.booking-tab');
+        const bookingTypeInput = document.getElementById('bookingType');
+        const travelClassSelect = document.getElementById('travelClass');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => {
+                    t.classList.remove('active', 'bg-express-500', 'text-white', 'shadow-md', 'font-bold');
+                    t.classList.add('bg-slate-800', 'text-slate-300', 'font-semibold');
+                });
+                tab.classList.add('active', 'bg-express-500', 'text-white', 'shadow-md', 'font-bold');
+                tab.classList.remove('bg-slate-800', 'text-slate-300', 'font-semibold');
+                
+                const selectedType = tab.getAttribute('data-type');
+                bookingTypeInput.value = selectedType;
+
+                // Automatically adjust class dropdown hint for Flight/Bus
+                if (selectedType === 'Flight Ticket' || selectedType === 'Bus Ticket') {
+                    travelClassSelect.value = 'Economy Flight / AC Sleeper Bus';
+                } else if (travelClassSelect.value === 'Economy Flight / AC Sleeper Bus') {
+                    travelClassSelect.value = 'AC 3 Tier (3A)';
+                }
+            });
+        });
+
+        // Swap From & To Stations
+        document.getElementById('swapStationsBtn').addEventListener('click', () => {
+            const fromInput = document.getElementById('fromStation');
+            const toInput = document.getElementById('toStation');
+            const temp = fromInput.value;
+            fromInput.value = toInput.value;
+            toInput.value = temp;
+        });
+
+        // Passenger Counter Logic
+        function updatePassenger(category, delta) {
+            const current = passengers[category];
+            const next = current + delta;
+            if (next < 0 || next > 9) return;
+
+            // Ensure at least 1 total passenger
+            const totalAfter = (category === 'adults' ? next : passengers.adults) +
+                               (category === 'children' ? next : passengers.children) +
+                               (category === 'seniors' ? next : passengers.seniors);
+            
+            if (totalAfter < 1) return;
+
+            passengers[category] = next;
+            document.getElementById(`${category}Count`).textContent = next;
+            document.getElementById('totalPassengersBadge').textContent = `Total: ${totalAfter} Passenger${totalAfter > 1 ? 's' : ''}`;
+        }
+
+        // Quick Fill Route from Popular Strip
+        function quickFillRoute(from, to, type) {
+            document.getElementById('fromStation').value = from;
+            document.getElementById('toStation').value = to;
+
+            // Select matching tab
+            tabs.forEach(t => {
+                if (t.getAttribute('data-type') === type) {
+                    t.click();
+                }
+            });
+
+            // Smooth scroll to form
+            document.getElementById('book-inquiry').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Format Date nicely (e.g., 16 Dec 2026)
+        function formatReadableDate(isoDate) {
+            if (!isoDate) return '';
+            const parts = isoDate.split('-');
+            const d = new Date(parts[0], parts[1] - 1, parts[2]);
+            return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        }
+
+        // Handle Form Submission
+        document.getElementById('ticketInquiryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const errorBanner = document.getElementById('formErrorBanner');
+            const errorText = document.getElementById('formErrorText');
+            errorBanner.classList.add('hidden');
+
+            const bookingType = bookingTypeInput.value;
+            const fromStation = document.getElementById('fromStation').value.trim();
+            const toStation = document.getElementById('toStation').value.trim();
+            const journeyDate = document.getElementById('journeyDate').value;
+            const travelClass = document.getElementById('travelClass').value;
+            const customerName = document.getElementById('customerName').value.trim();
+            const customerPhone = document.getElementById('customerPhone').value.trim().replace(/\D/g, '');
+            const extraNotes = document.getElementById('extraNotes').value.trim();
+
+            // Validation
+            if (!fromStation || !toStation) {
+                errorText.textContent = "Please enter both Departure Station (From) and Destination Station (To).";
+                errorBanner.classList.remove('hidden');
+                return;
+            }
+            if (fromStation.toLowerCase() === toStation.toLowerCase()) {
+                errorText.textContent = "Departure and Destination stations must be different.";
+                errorBanner.classList.remove('hidden');
+                return;
+            }
+            if (!journeyDate) {
+                errorText.textContent = "Please select your Journey Date.";
+                errorBanner.classList.remove('hidden');
+                return;
+            }
+            if (!customerName) {
+                errorText.textContent = "Please enter your full name.";
+                errorBanner.classList.remove('hidden');
+                return;
+            }
+            if (customerPhone.length !== 10) {
+                errorText.textContent = "Please enter a valid 10-digit mobile/WhatsApp number.";
+                errorBanner.classList.remove('hidden');
+                return;
+            }
+
+            // Build Passenger Summary String
+            const paxParts = [];
+            if (passengers.adults > 0) paxParts.push(`${passengers.adults} Adult${passengers.adults > 1 ? 's' : ''}`);
+            if (passengers.children > 0) paxParts.push(`${passengers.children} Child${passengers.children > 1 ? 'ren' : ''}`);
+            if (passengers.seniors > 0) paxParts.push(`${passengers.seniors} Senior${passengers.seniors > 1 ? 's' : ''}`);
+            const totalPax = passengers.adults + passengers.children + passengers.seniors;
+            const paxSummary = `${totalPax} (${paxParts.join(', ')})`;
+
+            const readableDate = formatReadableDate(journeyDate);
+            const refId = 'TES-' + Math.floor(1000 + Math.random() * 9000);
+
+            // Construct WhatsApp Pre-filled Message
+            let waMessage = `*Hello Tatkal Express Services!* 🚆\n`;
+            waMessage += `I would like to submit a ticket booking inquiry:\n\n`;
+            waMessage += `🆔 *Ref ID:* ${refId}\n`;
+            waMessage += `🎫 *Type:* ${bookingType}\n`;
+            waMessage += `📍 *From:* ${fromStation}\n`;
+            waMessage += `🏁 *To:* ${toStation}\n`;
+            waMessage += `📅 *Date:* ${readableDate}\n`;
+            waMessage += `💺 *Class:* ${travelClass}\n`;
+            waMessage += `👥 *Passengers:* ${paxSummary}\n`;
+            waMessage += `👤 *Name:* ${customerName}\n`;
+            waMessage += `📞 *Mobile:* +91 ${customerPhone}\n`;
+            if (extraNotes) {
+                waMessage += `📝 *Note:* ${extraNotes}\n`;
+            }
+            waMessage += `\nPlease share seat availability and fare details. Thank you!`;
+
+            lastGeneratedMessage = waMessage;
+            const encodedText = encodeURIComponent(waMessage);
+            const whatsappUrl = `https://wa.me/919430331279?text=${encodedText}`;
+
+            // Save to LocalStorage for Tracker
+            saveInquiryToLocal({
+                refId,
+                bookingType,
+                fromStation,
+                toStation,
+                readableDate,
+                travelClass,
+                paxSummary,
+                customerName,
+                customerPhone,
+                whatsappUrl,
+                createdAt: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+            });
+
+            // Populate Confirmation Modal
+            document.getElementById('modalRefId').textContent = refId;
+            document.getElementById('modalType').textContent = bookingType;
+            document.getElementById('modalRoute').textContent = `${fromStation} → ${toStation}`;
+            document.getElementById('modalDate').textContent = readableDate;
+            document.getElementById('modalClass').textContent = travelClass;
+            document.getElementById('modalPassengers').textContent = paxSummary;
+            document.getElementById('modalCustomer').textContent = `${customerName} (${customerPhone})`;
+            document.getElementById('modalWhatsappLink').href = whatsappUrl;
+            document.getElementById('copyBtnText').textContent = "Copy Inquiry Details";
+
+            // Show Modal
+            const modal = document.getElementById('confirmationModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        });
+
+        function closeConfirmationModal() {
+            const modal = document.getElementById('confirmationModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Copy Inquiry Details using fallback-safe textarea + execCommand
+        function copyInquiryDetails() {
+            if (!lastGeneratedMessage) return;
+            const textarea = document.createElement('textarea');
+            textarea.value = lastGeneratedMessage;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                document.getElementById('copyBtnText').textContent = "Copied! You can now paste it on WhatsApp ✓";
+            } catch (err) {
+                document.getElementById('copyBtnText').textContent = "Copy failed - Use the WhatsApp button above";
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // LocalStorage Inquiry Tracker Functions
+        function getSavedInquiries() {
+            try {
+                return JSON.parse(localStorage.getItem('tes_inquiries') || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveInquiryToLocal(item) {
+            const list = getSavedInquiries();
+            list.unshift(item);
+            if (list.length > 20) list.pop();
+            try {
+                localStorage.setItem('tes_inquiries', JSON.stringify(list));
+            } catch (e) {}
+            renderSavedInquiries();
+        }
+
+        function renderSavedInquiries() {
+            const list = getSavedInquiries();
+            document.getElementById('navInquiryCount').textContent = list.length;
+            document.getElementById('mobileInquiryCount').textContent = list.length;
+
+            const container = document.getElementById('savedInquiriesList');
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10">
+                        <div class="w-12 h-12 rounded-full bg-slate-200 text-slate-400 flex items-center justify-center mx-auto mb-3 text-xl">
+                            <i class="fa-solid fa-ticket"></i>
+                        </div>
+                        <p class="font-bold text-slate-700 text-sm">No saved inquiries yet</p>
+                        <p class="text-xs text-slate-500 mt-1">Once you submit the booking form, your inquiries will appear here.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = list.map(item => `
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono font-bold bg-orange-100 text-express-700 px-2 py-0.5 rounded">${item.refId}</span>
+                        <span class="text-[11px] text-slate-400">${item.bookingType} • ${item.createdAt}</span>
+                    </div>
+                    <p class="font-bold text-navy-900 text-sm">${item.fromStation} → ${item.toStation}</p>
+                    <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
+                        <span><i class="fa-regular fa-calendar mr-1 text-express-500"></i>${item.readableDate}</span>
+                        <span><i class="fa-solid fa-couch mr-1 text-express-500"></i>${item.travelClass}</span>
+                        <span><i class="fa-solid fa-users mr-1 text-express-500"></i>${item.paxSummary}</span>
+                    </div>
+                    <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-medium text-slate-500">${item.customerName} (${item.customerPhone})</span>
+                        <a href="${item.whatsappUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1">
+                            <i class="fa-brands fa-whatsapp"></i> Re-send
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleTrackerModal() {
+            const modal = document.getElementById('trackerModal');
+            if (modal.classList.contains('hidden')) {
+                renderSavedInquiries();
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function clearSavedInquiries() {
+            try {
+                localStorage.removeItem('tes_inquiries');
+            } catch (e) {}
+            renderSavedInquiries();
+        }
+    </script>
+</body>
+</html>
